@@ -1,0 +1,91 @@
+# Configuração do Pages CMS (pagescms.org) para o Cultura Nossa.
+# O painel lê este arquivo para mostrar os campos na hora de escrever uma matéria.
+
+media:
+  - name: imagens
+    label: Imagens
+    input: images/uploads
+    output: /images/uploads
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: materias
+    label: Matérias
+    type: collection
+    path: content/posts
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    exclude: [".gitkeep"]
+    view:
+      fields: [titulo, categoria, data, rascunho]
+      primary: titulo
+      sort: [data]
+      default:
+        sort: data
+        order: desc
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+
+      - name: resumo
+        label: Resumo (aparece na chamada da matéria)
+        type: text
+        required: true
+
+      - name: categoria
+        label: Categoria
+        type: select
+        required: true
+        default: cultura
+        options:
+          values:
+            - { value: noticias, label: Notícias }
+            - { value: cultura, label: Cultura }
+            - { value: curiosidades, label: Curiosidades }
+            - { value: opiniao, label: Opinião }
+
+      - name: data
+        label: Data de publicação
+        type: date
+        required: true
+        default: now
+        options:
+          format: yyyy-MM-dd
+
+      - name: capa
+        label: Imagem de capa
+        type: image
+        options:
+          media: imagens
+
+      - name: capa_legenda
+        label: Legenda da capa (opcional)
+        type: string
+
+      - name: capa_retrato
+        label: Capa em pé (cartaz de filme, por exemplo)
+        type: boolean
+        default: false
+
+      - name: selo
+        label: Selo (etiqueta pequena, ex. Entrevista, Literatura)
+        type: string
+
+      - name: link
+        label: Link externo (só se a matéria foi publicada em outro site)
+        type: string
+
+      - name: veiculo
+        label: Nome do veículo (ex. Jornal A Verdade)
+        type: string
+
+      - name: rascunho
+        label: Rascunho (se marcado, NÃO aparece no site)
+        type: boolean
+        default: false
+
+      - name: body
+        label: Texto da matéria
+        type: rich-text
