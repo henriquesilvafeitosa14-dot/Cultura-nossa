@@ -150,109 +150,13 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--soft);fo
 
 <script>
 /* =====================================================
-   MATÉRIAS (notícias, curiosidades, opinião e cultura)
-   São escritas no painel Pages CMS (pagescms.org). Cada matéria vira um
-   arquivo em content/posts e o site lê o índice content/index.json,
-   que é gerado sozinho a cada publicação (veja scripts/build.js).
-
-   LANÇAMENTOS DO CINEMA e INDICAÇÕES continuam aqui no código
-   (listas LANCAMENTOS e INDICACOES): copie um bloco, cole no topo e
-   troque os textos. Imagens: coloque o arquivo na pasta images/site e
-   use o caminho, por exemplo "/images/site/cartaz.jpg".
+   MATÉRIAS, LANÇAMENTOS DO CINEMA e CULTURA NOSSA INDICA
+   Tudo é escrito no painel Pages CMS (pagescms.org). Cada item vira um
+   arquivo em content/posts, content/lancamentos ou content/indicacoes, e
+   o site lê os índices content/index.json, lancamentos.json e
+   indicacoes.json, gerados sozinhos a cada publicação (scripts/build.js).
    ===================================================== */
-const IMG = {
-  amadeo: "/images/uploads/amadeo-cartaz.jpg",
-  pipa: "/images/site/cartaz-feito-pipa.jpg",
-  lata: "/images/site/cartaz-verao-da-lata.jpg",
-  livro: "/images/site/capa-livro-ladeira-da-preguica.jpg"
-};
-
-let MATERIAS = [];
-
-const LANCAMENTOS = [
-  {
-    id: "amadeo-e-o-hipotetico-mundo-novo-filme",
-    titulo: "Amadeo e o Hipotético Mundo Novo",
-    estreia: "2026-12-03",
-    genero: "Animação",
-    cartaz: IMG.amadeo,
-    materia: "amadeo-e-o-hipotetico-mundo-novo",
-    sinopse: "No Brasil de 1830, um jovem africano inventa a câmera fotográfica antes dos europeus e usa a invenção para ajudar na libertação do povo negro da fazenda onde vive.",
-    ficha: [
-      ["Direção e roteiro", "Brenda Lígia e Edu Felistoque"],
-      ["Direção de arte e animação", "Everton Amorim"],
-      ["Vozes", "Sérgio Menezes, Edmilson Filho, Naruna Costa, Paolla Oliveira, Antônio Fagundes, Léa Garcia, Mateus Solano e Tiago Abravanel"],
-      ["Produção", "Felistoque Cinema, com coprodução de Sol de Barros, Refúgio Onírico, Sagui Studio, Martinelli Filmes, Guarnicê Produções e Dream Box"],
-      ["Distribuição", "Downtown Filmes"]
-    ],
-    corpo: []
-  },
-  {
-    id: "verao-da-lata",
-    titulo: "Verão da Lata",
-    estreia: "2026-12-03",
-    genero: "Comédia policial",
-    cartaz: IMG.lata,
-    sinopse: "Inspirada no caso real de 1987, quando latas de maconha apareceram no litoral brasileiro, a comédia acompanha dois policiais federais de personalidades opostas na investigação da origem da carga.",
-    ficha: [
-      ["Direção", "Santiago Dellape"],
-      ["Roteiro", "Santiago Dellape, Renato Fagundes e Davi Mattos"],
-      ["Elenco", "Samantha Schmütz, Babu Santana, Humberto Martins, Alane Dias, Igor Jansen, Rafael Saraiva e outros"],
-      ["Distribuição", "H2O Films"]
-    ],
-    corpo: [
-      "O longa fez a sua estreia mundial na sessão de encerramento do 59º Festival de Brasília do Cinema Brasileiro e integrou a Première Brasil do Festival do Rio."
-    ]
-  },
-  {
-    id: "feito-pipa",
-    titulo: "Feito Pipa",
-    estreia: "2026-11-05",
-    genero: "Drama",
-    cartaz: IMG.pipa,
-    sinopse: "Gugu, de 12 anos, vive no interior do Ceará com a avó Dilma, uma professora aposentada, e tem uma infância de liberdade e afeto. Quando a saúde dela se deteriora, o garoto teme perder o lugar onde aprendeu a ser quem é.",
-    ficha: [
-      ["Direção", "Allan Deberton"],
-      ["Roteiro", "André Araújo"],
-      ["Elenco", "Yuri Gomes, Teca Pereira e Lázaro Ramos"],
-      ["Produção", "Biônica Filmes e Deberton Filmes"],
-      ["Distribuição", "Paris Filmes"],
-      ["Duração", "93 minutos"]
-    ],
-    corpo: [
-      "Escolhido pela Academia Brasileira de Cinema para representar o Brasil na disputa por uma vaga na categoria **Melhor Filme Internacional** do Oscar 2027, o longa venceu o Urso de Cristal no Festival de Berlim e levou cinco Kikitos no Festival de Gramado, incluindo ==Melhor Direção==."
-    ]
-  }
-];
-
-/* =====================================================
-   COMO ADICIONAR UMA INDICAÇÃO (livro, série, música, evento, produto...)
-   Copie um bloco de INDICACOES e troque os textos.
-   - tipo: o que é (Livro, Série, Música, Evento, Filme, Produto...)
-     Cada tipo novo ganha um botão de filtro sozinho
-   - autor: quem fez (autor, diretor, artista, organizador)
-   - resumo: por que você indica
-   - onde: onde encontrar (opcional) e link: endereço (opcional)
-   - cartaz: caminho da capa, ex.: "/images/site/minha-capa.jpg" (opcional)
-   - materia: id de uma matéria, para o botão "Ler a matéria" (opcional)
-   ===================================================== */
-const INDICACOES = [
-  {
-    id: "ladeira-da-preguica",
-    tipo: "Livro",
-    titulo: "Ladeira da Preguiça",
-    autor: "Evanilton Gonçalves",
-    cartaz: IMG.livro,
-    resumo: "Uma novela ambientada no centro histórico de Salvador, que acompanha dois trabalhadores informais e pergunta a quem pertence a cidade.",
-    onde: "Disponível gratuitamente no MEC Livros",
-    materia: "ladeira-da-preguica-o-livro-que-mostra-a-salvador-que-o-turismo-nao-ve",
-    data: "2026-12-07",
-    corpo: [
-      "Adelaide lava carros com a água da Fonte da Preguiça. Zigue percorre as ruas atrás de material para vender no ferro-velho. Entre a rotina dos dois, a novela de **Evanilton Gonçalves** mostra uma Salvador diferente da dos cartões-postais: bonita e histórica, mas também desigual e excludente.",
-      "É uma novela curta sobre trabalho, memória, racismo, amor e ==resistência==, em que a cidade é personagem. Vale a leitura para quem quer enxergar Salvador pelos olhos de quem a constrói todos os dias."
-    ]
-  }
-];
+let MATERIAS = [], LANCAMENTOS = [], INDICACOES = [];
 
 const ABAS = [
   {id:"inicio", nome:"Início"},
@@ -425,12 +329,18 @@ function md(src){
 /* Carrega o \u00edndice gerado a cada publica\u00e7\u00e3o (content/index.json) e mostra o site. */
 async function carregar(){
   $("#app").innerHTML = '<p class="empty">Carregando\u2026</p>';
-  try {
-    const dados = window.__POSTS__ || await (await fetch("/content/index.json", {cache: "no-cache"})).json();
-    MATERIAS = dados.map(norm);
-  } catch(e){
-    MATERIAS = [];
-  }
+  const ler = async (url, embutido) => {
+    try { return embutido || await (await fetch(url, {cache: "no-cache"})).json(); }
+    catch(e){ return []; }
+  };
+  const [m, l, i] = await Promise.all([
+    ler("/content/index.json", window.__POSTS__),
+    ler("/content/lancamentos.json", window.__LANCAMENTOS__),
+    ler("/content/indicacoes.json", window.__INDICACOES__)
+  ]);
+  MATERIAS = Array.isArray(m) ? m.map(norm) : [];
+  LANCAMENTOS = Array.isArray(l) ? l : [];
+  INDICACOES = Array.isArray(i) ? i : [];
   rota();
 }
 

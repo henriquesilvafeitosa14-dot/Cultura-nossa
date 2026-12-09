@@ -1,14 +1,20 @@
 # Configuração do Pages CMS (pagescms.org) para o Cultura Nossa.
-# O painel lê este arquivo para mostrar os campos na hora de escrever uma matéria.
+# O painel lê este arquivo para mostrar os campos na hora de escrever.
 
 media:
   - name: imagens
-    label: Imagens
+    label: Imagens novas
     input: images/uploads
     output: /images/uploads
     extensions: [jpg, jpeg, png, webp]
+  - name: site
+    label: Imagens do site (logo e cartazes antigos)
+    input: images/site
+    output: /images/site
+    extensions: [jpg, jpeg, png, webp]
 
 content:
+  # ------------------------------------------------------------------
   - name: materias
     label: Matérias
     type: collection
@@ -89,3 +95,168 @@ content:
       - name: body
         label: Texto da matéria
         type: rich-text
+        description: >-
+          LEGENDA: **texto** = amarelo | ==texto== = vermelho (digite os dois
+          sinais de igual) | *texto* = itálico | # Título = subtítulo |
+          - item = lista | > texto = citação | --- = linha |
+          [texto](https://link) = link | ![descrição](/images/uploads/foto.jpg "legenda") = foto
+
+  # ------------------------------------------------------------------
+  - name: lancamentos
+    label: Lançamentos (cinema)
+    type: collection
+    path: content/lancamentos
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    exclude: [".gitkeep"]
+    view:
+      fields: [titulo, estreia, genero, rascunho]
+      primary: titulo
+      sort: [estreia]
+      default:
+        sort: estreia
+        order: desc
+    fields:
+      - name: titulo
+        label: Título do filme
+        type: string
+        required: true
+
+      - name: estreia
+        label: Data de estreia
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+
+      - name: genero
+        label: Gênero (ex. Drama, Animação)
+        type: string
+
+      - name: cartaz
+        label: Cartaz (imagem em pé)
+        type: image
+        options:
+          media: imagens
+
+      - name: sinopse
+        label: Sinopse (texto curto)
+        type: text
+        required: true
+
+      - name: ficha
+        label: Ficha técnica
+        type: text
+        description: >-
+          Uma informação por linha, no formato Título: valor. Exemplo:
+          Direção: Fulano de Tal (aperte Enter) Elenco: Beltrano e Sicrana
+
+      - name: materia
+        label: Matéria sobre o filme (opcional)
+        type: string
+        description: >-
+          Para aparecer o botão "Ler a matéria", escreva aqui o título da
+          matéria, igual ao que está em Matérias.
+
+      - name: rascunho
+        label: Rascunho (se marcado, NÃO aparece no site)
+        type: boolean
+        default: false
+
+      - name: body
+        label: Texto extra (opcional, só parágrafos)
+        type: text
+        description: >-
+          Separe os parágrafos com uma linha em branco. Vale **amarelo** e
+          ==vermelho==.
+
+  # ------------------------------------------------------------------
+  - name: indicacoes
+    label: Cultura Nossa indica
+    type: collection
+    path: content/indicacoes
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    exclude: [".gitkeep"]
+    view:
+      fields: [titulo, tipo, data, rascunho]
+      primary: titulo
+      sort: [data]
+      default:
+        sort: data
+        order: desc
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+
+      - name: tipo
+        label: Tipo
+        type: select
+        required: true
+        default: Livro
+        options:
+          values:
+            - { value: Livro, label: Livro }
+            - { value: Série, label: Série }
+            - { value: Filme, label: Filme }
+            - { value: Documentário, label: Documentário }
+            - { value: Música, label: Música }
+            - { value: Álbum, label: Álbum }
+            - { value: Podcast, label: Podcast }
+            - { value: Peça de teatro, label: Peça de teatro }
+            - { value: Exposição, label: Exposição }
+            - { value: Evento, label: Evento }
+            - { value: Produto, label: Produto }
+            - { value: Outro, label: Outro }
+
+      - name: autor
+        label: Autor / diretor / artista
+        type: string
+
+      - name: cartaz
+        label: Capa ou cartaz
+        type: image
+        options:
+          media: imagens
+
+      - name: resumo
+        label: Por que a Cultura Nossa indica
+        type: text
+        required: true
+
+      - name: onde
+        label: Onde encontrar (opcional)
+        type: string
+
+      - name: link
+        label: Link (opcional)
+        type: string
+
+      - name: materia
+        label: Matéria sobre o assunto (opcional)
+        type: string
+        description: >-
+          Para aparecer o botão "Ler a matéria", escreva aqui o título da
+          matéria, igual ao que está em Matérias.
+
+      - name: data
+        label: Data da indicação
+        type: date
+        required: true
+        default: now
+        options:
+          format: yyyy-MM-dd
+
+      - name: rascunho
+        label: Rascunho (se marcado, NÃO aparece no site)
+        type: boolean
+        default: false
+
+      - name: body
+        label: Texto extra (opcional, só parágrafos)
+        type: text
+        description: >-
+          Separe os parágrafos com uma linha em branco. Vale **amarelo** e
+          ==vermelho==.
