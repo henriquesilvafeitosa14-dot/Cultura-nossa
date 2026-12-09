@@ -125,28 +125,71 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--soft);fo
 @media (min-width:900px){
   .wrap{max-width:1160px}
   .pc{display:block}
-  #mbtn{display:none}
   .slide{flex:0 0 33.3334%;width:33.3334%;min-height:390px;padding:20px 22px 56px;border-right:2px solid var(--bg)}
   .slide h2{font-size:clamp(17px,1.7vw,24px);max-width:none;margin-bottom:8px}
   .slide .tag{font-size:11px;padding:3px 9px;margin-bottom:8px}
   .poster{width:clamp(150px,15vw,200px)}
   .scroll{flex-wrap:wrap;overflow-x:visible}
 }
+
+/* ===== NOVO VISUAL ===== */
+body{background:radial-gradient(900px 420px at 50% -120px,rgba(31,63,168,.42),transparent 70%),var(--bg)}
+.top{background:linear-gradient(180deg,#1b2230,var(--panel));border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--yellow),var(--red),var(--blue)) 1}
+.top .wrap{gap:4px}
+.sbtn{border-radius:12px;transition:background .2s}.sbtn:hover{background:rgba(255,255,255,.08)}
+nav{position:sticky;top:0;z-index:15;background:rgba(16,21,28,.92);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 8px}nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;padding:15px 11px;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;color:var(--soft);box-shadow:inset 0 -3px 0 transparent;transition:color .2s,box-shadow .2s}
+nav a:hover{color:#fff}nav a.on{color:var(--yellow);box-shadow:inset 0 -3px 0 var(--yellow)}
+h2.h{display:block;position:relative;margin:46px 0 22px;padding:0 0 13px;font-size:clamp(22px,6vw,30px);text-transform:uppercase;letter-spacing:.01em;border-bottom:1px solid var(--line)}
+h2.h::after{content:"";position:absolute;left:0;bottom:-2px;width:72px;height:4px;min-width:0;flex:none;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--yellow))}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 4px}
+.dc{position:relative;display:flex;align-items:flex-end;min-height:200px;padding:16px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(11,14,19,0) 20%,rgba(11,14,19,.94) 100%),var(--img,var(--tile));background-size:cover;background-position:center;box-shadow:0 12px 28px rgba(0,0,0,.4);transition:transform .2s}
+.dc:hover{transform:translateY(-3px)}
+.dc:first-child{grid-column:1/-1;min-height:370px;padding:22px}
+.dc h2{font-size:clamp(13px,3.6vw,17px);line-height:1.18;text-transform:uppercase;margin:7px 0;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.dc:first-child h2{font-size:clamp(20px,5.3vw,34px);max-width:24ch;-webkit-line-clamp:6}
+.dc .tag{font-size:10.5px;padding:3px 9px;border-radius:6px}.dc .meta{font-size:12px}
+.poster .fr{border:0;border-radius:14px;overflow:hidden;box-shadow:0 12px 24px rgba(0,0,0,.5);transition:transform .2s}
+.poster:hover .fr{transform:translateY(-4px)}
+.poster .tipo{border-radius:0 0 10px 0}
+.poster h3{font-size:14px}.poster p{color:var(--yellow);font-weight:700;font-size:12px}
+.row{border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .2s,background .2s}
+.row:hover{transform:translateY(-2px);background:#1d2430}
+.row .th{border:0;background-size:cover;background-position:center}
+.fig img,.fig.cartaz img{border-radius:14px}.fig img{border-top:0}
+.chip{border-radius:999px}.btn{border-radius:10px}.busca{border-radius:14px}.pager a{border-radius:10px}
+#drawer{left:0;right:auto;transform:translateX(-100%);border:0;border-radius:0 22px 22px 0;box-shadow:12px 0 40px rgba(0,0,0,.5)}
+.dh span{font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+#dlinks .tt{margin:20px 0 6px;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+#dlinks a{display:flex;align-items:center;gap:12px;margin:5px 0;padding:14px;border-radius:14px;background:rgba(255,255,255,.05);font-size:14px;font-weight:800;text-transform:uppercase}
+#dlinks a::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--yellow)}
+#dlinks a:nth-of-type(2)::before{background:var(--red)}#dlinks a:nth-of-type(3)::before{background:#4f7bff}#dlinks a:nth-of-type(4)::before{background:var(--green)}
+#dlinks a.on{background:var(--yellow);color:#111}#dlinks a.on::before{background:#111}
+footer{margin-top:24px;border-top:3px solid transparent;border-image:linear-gradient(90deg,var(--yellow),var(--red),var(--blue)) 1;background:var(--bar)}
+.dir{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;text-align:center}
+@media (min-width:900px){
+  .hl{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
+  .dc:first-child{grid-column:1;grid-row:1/3;min-height:500px}
+  .dc:first-child h2{font-size:clamp(28px,3vw,40px)}
+}
 </style>
 </head>
 <body>
 <header>
 <div class="top"><div class="wrap">
+<button class="sbtn" id="mbtn" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <a class="logo" href="#inicio" aria-label="Cultura Nossa, página inicial"><img src="/images/site/logo-cultura-nossa.png" alt="Cultura Nossa"></a>
 <div class="icons"><button class="sbtn" id="sbtn" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
-<button class="sbtn" id="mbtn" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div>
 </div></div>
 <nav id="nav" aria-label="Seções"><div class="wrap" id="tabs"></div></nav>
 </header>
 <div id="ov"></div>
-<aside id="drawer" aria-label="Menu" aria-hidden="true"><div class="dh"><span>Menu</span><button id="fechar" type="button" aria-label="Fechar menu">✕</button></div><div id="dlinks"></div></aside>
+<aside id="drawer" aria-label="Menu" aria-hidden="true"><div class="dh"><span>Categorias</span><button id="fechar" type="button" aria-label="Fechar menu">✕</button></div><div id="dlinks"></div></aside>
 <main><div class="wrap" id="app"></div></main>
-<footer><div class="wrap fgrid"><img class="flogo" src="/images/site/logo-cultura-nossa.png" alt="Cultura Nossa"><div><p>Cultura Nossa: cultura brasileira e latino-americana em notícias, curiosidades, opinião, lançamentos do cinema nacional e indicações.</p><p>Siga no Instagram: <a href="https://www.instagram.com/cultura.nossa/" target="_blank" rel="noopener noreferrer">@cultura.nossa</a></p></div></div></footer>
+<footer><div class="wrap fgrid"><img class="flogo" src="/images/site/logo-cultura-nossa.png" alt="Cultura Nossa"><div><p>Cultura Nossa: cultura brasileira e latino-americana em notícias, curiosidades, opinião, lançamentos do cinema nacional e indicações.</p><p>Siga no Instagram: <a href="https://www.instagram.com/cultura.nossa/" target="_blank" rel="noopener noreferrer">@cultura.nossa</a></p><p>Contato: <a href="mailto:culturanossa.contato@gmail.com">culturanossa.contato@gmail.com</a></p></div></div><div class="wrap dir">© <span id="ano"></span> Cultura Nossa. Todos os direitos reservados.</div></footer>
 
 <script>
 /* =====================================================
@@ -179,7 +222,9 @@ const href = m => m.link ? esc(m.link) : "#" + m.id;
 const ext = m => m.link ? ' target="_blank" rel="noopener noreferrer"' : "";
 const fonte = m => m.link ? ` • Publicado no ${esc(m.veiculo || "site parceiro")} ↗` : "";
 const linha = m => `<a class="row" href="${href(m)}"${ext(m)}><div class="th ph tile${m.imagem ? " img" : ""}"${img(m.imagem)}></div><div class="bd"><span class="meta">${selo(m)}${fonte(m)}</span><h3>${esc(m.titulo)}</h3><span class="meta">${fmt(m.data)}</span></div></a>`;
-const poster = l => `<a class="poster" href="#${l.id}"><div class="fr${l.cartaz ? " img" : ""}"${img(l.cartaz)}>${l.cartaz ? "" : esc(l.titulo)}</div><h3>${esc(l.titulo)}</h3><p>${l.estreia >= hoje() ? "Estreia" : "Estreou em"}: ${fmt(l.estreia)}</p></a>`;
+const curto = d => { const x = new Date(d + "T12:00:00"), o = {day:"numeric", month:"short"}; if(x.getFullYear() !== new Date().getFullYear()) o.year = "numeric"; return x.toLocaleDateString("pt-BR", o).replace(/\./g, "").replace(/ de /g, " "); };
+const quando = d => (d >= hoje() ? "Estreia em " : "Nos cinemas desde ") + curto(d);
+const poster = l => `<a class="poster" href="#${l.id}"><div class="fr${l.cartaz ? " img" : ""}"${img(l.cartaz)}>${l.cartaz ? "" : esc(l.titulo)}</div><h3>${esc(l.titulo)}</h3><p>${quando(l.estreia)}</p></a>`;
 
 const indicRec = () => [...INDICACOES].sort((a,b) => b.data.localeCompare(a.data));
 const indic = i => `<a class="poster" href="#${i.id}"><div class="fr${i.cartaz ? " img" : ""}"${img(i.cartaz)}>${i.cartaz ? "" : esc(i.titulo)}</div><span class="tag mini">${esc(i.tipo)}</span><h3>${esc(i.titulo)}</h3>${i.autor ? `<p>${esc(i.autor)}</p>` : ""}</a>`;
@@ -231,6 +276,7 @@ function iniciarCarrossel(){
   }, 6000);
 }
 const POR_PAGINA = 8;
+const destaques = l => `<section class="hl" aria-label="Destaques">${l.slice(0, 3).map(d => `<a class="dc${d.imagem ? " img" : ""}" href="${href(d)}"${ext(d)}${img(d.imagem)}><div><span class="tag">${selo(d)}${d.link ? " ↗" : ""}</span><h2>${esc(d.titulo)}</h2><span class="meta">${esc(d.autor || "Redação")} • ${fmt(d.data)}</span></div></a>`).join("")}</section>`;
 function inicio(pg){
   const l = recentes();
   const prox = estreias().filter(x => x.estreia >= hoje());
@@ -239,7 +285,7 @@ function inicio(pg){
   pg = Math.min(Math.max(1, parseInt(pg) || 1), total);
   const fatia = l.slice((pg - 1) * POR_PAGINA, pg * POR_PAGINA);
   const pager = total > 1 ? `<div class="pager"><span>Página ${pg} de ${total}</span>${Array.from({length: total}, (_, k) => `<a href="#${k ? "pagina-" + (k + 1) : "inicio"}" class="${k + 1 === pg ? "on" : ""}">${k + 1}</a>`).join("")}${pg < total ? `<a href="#pagina-${pg + 1}" aria-label="Próxima página">›</a>` : ""}</div>` : "";
-  const topo = pg === 1 ? `${carrossel(l.slice(0, DESTAQUES))}
+  const topo = pg === 1 ? `${destaques(l)}
   ${LANCAMENTOS.length ? `<h2 class="h">Lançamentos</h2><div class="scroll">${[...prox, ...estreias().filter(x => x.estreia < hoje()).reverse()].map(poster).join("")}</div>` : ""}
   ${INDICACOES.length ? `<h2 class="h">Cultura Nossa indica</h2><div class="scroll">${indicRec().slice(0, 8).map(indic).join("")}</div>` : ""}` : "";
   return `${topo}
@@ -278,8 +324,8 @@ function sobre(){
   <p>“A cultura é a sede da alma e da honra da nação.” A frase de Ariano Suassuna, que abre o perfil da Cultura Nossa no Instagram, resume o que nos move.</p>
   <p>A Cultura Nossa nasceu como página no Instagram e ganhou este espaço para ir além do post. Aqui você encontra <span class="y">notícias</span>, <span class="y">curiosidades</span>, <span class="y">artigos de opinião</span>, os lançamentos do cinema nacional e indicações de livros, filmes, séries, eventos e outras produções culturais.</p>
   <p>Acreditamos que a cultura também é <span class="r">disputa de futuro</span>: ela guarda a memória do povo, afirma identidades e precisa estar ao alcance de todos. Por isso valorizamos as artes populares, os mestres e mestras de ofício, a literatura, o cinema, a música e as tradições de todas as regiões do país e do continente.</p>
-  <p>Também reunimos aqui as matérias da nossa redação publicadas em outros veículos, como o Jornal A Verdade.</p>
-  <p>Tem uma pauta, um livro ou um filme para indicar? Fale com a gente pelo Instagram.</p>
+  <p>Também reunimos aqui as matérias da nossa redação publicadas em outros veículos.</p>
+  <h2>Nosso compromisso</h2><p>Buscamos informar com responsabilidade: citamos as fontes e corrigimos os erros que forem identificados.</p><h2>Fale com a gente</h2><p>Tem uma pauta, um livro ou um filme para indicar? Quer sugerir uma correção ou propor uma parceria? Escreva para <a href="mailto:culturanossa.contato@gmail.com">culturanossa.contato@gmail.com</a> ou chame a gente no Instagram.</p>
   <div class="share"><a class="btn" href="https://www.instagram.com/cultura.nossa/" target="_blank" rel="noopener noreferrer">Seguir no Instagram</a></div></article>`;
 }
 function busca(){
@@ -360,11 +406,10 @@ function rota(){
     else if(h === "sobre") html = sobre();
     else { html = inicio(); ativo = "inicio"; }
     $("#app").innerHTML = html;
-    if(ativo === "inicio") iniciarCarrossel();
   }
   const tab = (id, nome, pc) => `<a href="#${id}" class="${pc ? "pc " : ""}${id === ativo ? "on" : ""}">${nome}</a>`;
-  $("#tabs").innerHTML = tab("inicio", "Início") + Object.keys(NOMES).map(k => tab(k, NOMES[k], true)).join("") + tab("lancamentos", "Lançamentos") + tab("indicacoes", "Indicações") + tab("sobre", "Sobre", true);
-  $("#dlinks").innerHTML = `<div class="tt">Categorias</div>` + Object.keys(NOMES).map(k => `<a href="#${k}" class="${k === ativo ? "on" : ""}">${NOMES[k]}</a>`).join("") + `<div class="tt">O projeto</div><a href="#sobre" class="${ativo === "sobre" ? "on" : ""}">Sobre</a><a href="https://www.instagram.com/cultura.nossa/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>`;
+  $("#tabs").innerHTML = tab("inicio", "Início") + tab("lancamentos", "Lançamentos") + tab("indicacoes", "Indicações") + tab("sobre", "Sobre");
+  $("#dlinks").innerHTML = `` + Object.keys(NOMES).map(k => `<a href="#${k}" class="${k === ativo ? "on" : ""}">${NOMES[k]}</a>`).join("") + `<div class="tt">Redes</div><a href="https://www.instagram.com/cultura.nossa/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>`;
   document.body.classList.remove("menu");
   document.title = titulo;
   window.scrollTo(0, 0);
@@ -391,6 +436,7 @@ document.addEventListener("click", e => {
   $("#lista").innerHTML = indicRec().filter(i => !t || i.tipo === t).map(indic).join("");
 });
 window.addEventListener("hashchange", rota);
+$("#ano").textContent = new Date().getFullYear();
 carregar();
 </script>
 </body>
