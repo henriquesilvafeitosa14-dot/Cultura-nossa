@@ -1,7 +1,7 @@
 {
   "name": "cultura-nossa",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Site Cultura Nossa (GitHub + Cloudflare Pages + Pages CMS)",
   "scripts": { "build": "node scripts/build.js" }
 }
