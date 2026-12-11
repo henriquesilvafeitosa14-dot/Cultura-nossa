@@ -9,7 +9,7 @@ categoria: cultura
 data: 2026-12-09
 capa: /images/uploads/1000677795.webp
 capa_legenda: Cartaz de verão da lata com Babu Santana e Samanta Schmütz
-capa_retrato: true
+capa_retrato: false
 selo: "Cinema "
 rascunho: true
 ---
