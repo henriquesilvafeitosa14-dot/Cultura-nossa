@@ -10,7 +10,7 @@ data: 2026-12-11
 capa: /images/uploads/1000677795.webp
 capa_legenda: Cartaz de verão da lata com Babu Santana e Samanta Schmütz
 capa_retrato: false
-selo: "Cinema "
+selo: Cinema
 rascunho: false
 ---
 Os policiais Brasa (Babu Santana) e Sandra (Samantha Schmütz) possuem personalidades completamente opostas, mas precisarão unir forças diante do maior caso de suas vidas, uma ameaça vinda do mar.
