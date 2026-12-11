@@ -7,13 +7,13 @@ resumo: >-
   nas salas, abarrotadas de Bock Busters e sem uma cota mínima digna para o
   cinema nacional.
 categoria: noticias
-data: 2026-12-14
+data: 2026-12-11
 capa: /images/uploads/1000678365.jpg
 capa_retrato: false
 selo: "Notícias "
-rascunho: true
+rascunho: false
 ---
-O longa-metragem **Sem Pai Nem Mãe**, dirigido por **André Klotzel** e estrelado por **Alexandre Nero**, terá sua circulação nos cinemas interrompida e passará a ser exibido gratuitamente pela internet. A decisão foi anunciada pelo diretor após dificuldades para ampliar a distribuição da obra e conseguir horários considerados adequados nas salas de cinema.
+O longa-metragem **Sem Pai Nem Mãe**, dirigido por **André Klotzel** e estrelado por **Alexandre Nero**, terá sua circulação nos cinemas ==interrompida== e passará a ser exibido gratuitamente pela internet. A decisão foi anunciada pelo diretor após dificuldades para ampliar a distribuição da obra e conseguir horários considerados adequados nas salas de cinema.
 
 Lançado em 19 de novembro, o filme enfrentou limitações na programação dos exibidores, ficando restrito a poucas sessões, concentradas principalmente em São Paulo e Belo Horizonte. Diante desse cenário, Klotzel criticou a estrutura do mercado audiovisual brasileiro e apontou a falta de políticas públicas mais efetivas para garantir espaço às produções nacionais.
 
