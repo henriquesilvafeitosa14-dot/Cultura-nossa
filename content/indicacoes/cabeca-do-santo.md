@@ -1,5 +1,5 @@
 ---
-titulo: "Cabeça do Santo "
+titulo: "A Cabeça do Santo "
 tipo: Livro
 autor: Socorro Acioli
 cartaz: /images/uploads/1000678430.png
