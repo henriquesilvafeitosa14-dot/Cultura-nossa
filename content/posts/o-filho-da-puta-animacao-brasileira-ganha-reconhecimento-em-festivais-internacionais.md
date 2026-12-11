@@ -22,3 +22,5 @@ A trajetória do longa já alcançou importantes eventos internacionais. A produ
 No Brasil, o filme também recebeu premiações no **Festival de Brasília do Cinema Brasileiro**, no **Festival de Animação de João Pessoa** e no **Guarnicê**, realizado no Maranhão. A animação ainda integrou a seleção do **Festival Internacional de Animação de Hiroshima**, no Japão.
 
 Com uma história irreverente e referências culturais brasileiras, O Filho da Puta destaca a força da produção nacional e a capacidade do cinema de animação brasileiro de conquistar espaço dentro e fora do país.
+
+**\*A animação ainda não tem data de lançamento definida, sendo prevista para 2027 com passagem por festivais ocorrendo agora em 2026**
