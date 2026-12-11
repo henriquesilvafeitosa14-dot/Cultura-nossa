@@ -1,5 +1,5 @@
 ---
-titulo: Sem Pai nem mãe
+titulo: Sem Pai Nem Mãe
 estreia: 2026-11-19
 genero: Comédia Dramática
 sinopse: >-
