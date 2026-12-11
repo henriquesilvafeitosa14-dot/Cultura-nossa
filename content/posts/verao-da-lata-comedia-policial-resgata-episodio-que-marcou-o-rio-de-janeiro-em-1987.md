@@ -6,7 +6,7 @@ resumo: >-
   "Baseada em baseados reais" a comédia brasileira trás um caso inusitado da
   decada de 80 no Rio de Janeiro.
 categoria: cultura
-data: 2026-12-09
+data: 2026-12-11
 capa: /images/uploads/1000677795.webp
 capa_legenda: Cartaz de verão da lata com Babu Santana e Samanta Schmütz
 capa_retrato: false
