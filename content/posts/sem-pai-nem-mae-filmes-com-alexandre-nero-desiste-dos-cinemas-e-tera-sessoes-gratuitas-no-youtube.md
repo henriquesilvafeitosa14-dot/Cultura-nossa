@@ -1,6 +1,6 @@
 ---
 titulo: >-
-  Sem pai nem mãe: Filmes com Alexandre Nero desiste dos cinemas e tera sessões
+  Sem pai nem mãe: Filme com Alexandre Nero desiste dos cinemas e tera sessões
   gratuitas no YouTube.
 resumo: >-
   Longa metragem deixa os cinemas em meio a dificuldades para conseguir espaço
