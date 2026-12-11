@@ -2,6 +2,7 @@
 titulo: Sem Pai Nem Mãe
 estreia: 2026-11-19
 genero: Comédia Dramática
+cartaz: /images/uploads/1000678377.webp
 sinopse: >-
   Artur (Alexandre Nero) é um comediante de stand-up de vida desorganizada que
   escreve um livro sobre uma jovem militante (Manoela Aliperti) ligada à luta
