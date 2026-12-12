@@ -146,8 +146,11 @@ function montarLancamentos(materias) {
     itens.push({
       id,
       titulo: String(d.titulo),
-      estreia: dataValida(d.estreia || d.data, arquivo),
+      estreia: /^\d{4}-\d{2}-\d{2}/.test(String(d.estreia || "")) ? String(d.estreia).slice(0, 10) : "",
+      texto: String(d.texto || ""),
       genero: String(d.genero || ""),
+      formato: ["cinema", "streaming", "outro", "indisponivel"].includes(d.formato) ? d.formato : "cinema",
+      plataforma: String(d.plataforma || ""),
       cartaz: String(d.cartaz || ""),
       materia: acharMateria(d.materia, materias, arquivo),
       sinopse: String(d.sinopse || ""),
