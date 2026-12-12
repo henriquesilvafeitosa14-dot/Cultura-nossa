@@ -223,8 +223,17 @@ const ext = m => m.link ? ' target="_blank" rel="noopener noreferrer"' : "";
 const fonte = m => m.link ? ` • Publicado no ${esc(m.veiculo || "site parceiro")} ↗` : "";
 const linha = m => `<a class="row" href="${href(m)}"${ext(m)}><div class="th ph tile${m.imagem ? " img" : ""}"${img(m.imagem)}></div><div class="bd"><span class="meta">${selo(m)}${fonte(m)}</span><h3>${esc(m.titulo)}</h3><span class="meta">${fmt(m.data)}</span></div></a>`;
 const curto = d => { const x = new Date(d + "T12:00:00"), o = {day:"numeric", month:"short"}; if(x.getFullYear() !== new Date().getFullYear()) o.year = "numeric"; return x.toLocaleDateString("pt-BR", o).replace(/\./g, "").replace(/ de /g, " "); };
-const quando = d => (d >= hoje() ? "Estreia em " : "Nos cinemas desde ") + curto(d);
-const poster = l => `<a class="poster" href="#${l.id}"><div class="fr${l.cartaz ? " img" : ""}"${img(l.cartaz)}>${l.cartaz ? "" : esc(l.titulo)}</div><h3>${esc(l.titulo)}</h3><p>${quando(l.estreia)}</p></a>`;
+const quando = (l, longo) => {
+  if (l.texto) return esc(l.texto);
+  const f = l.formato || "cinema";
+  if (f === "indisponivel") return "Ainda não disponível";
+  const fut = !l.estreia || l.estreia >= hoje(), d = l.estreia ? (longo ? fmt(l.estreia) : curto(l.estreia)) : "";
+  const pl = l.plataforma ? esc(l.plataforma) + " · " : (f === "streaming" ? "Streaming · " : "");
+  if (f === "cinema") return !d ? "Em breve nos cinemas" : (fut ? "Estreia nos cinemas em " : "Nos cinemas desde ") + d;
+  return pl + (!d ? "em breve" : (fut ? "estreia em " : "disponível desde ") + d);
+};
+const sit = l => l.formato === "indisponivel" ? "x" : (!l.estreia || l.estreia >= hoje() ? "p" : "j");
+const poster = l => `<a class="poster" href="#${l.id}"><div class="fr${l.cartaz ? " img" : ""}"${img(l.cartaz)}>${l.cartaz ? "" : esc(l.titulo)}</div><h3>${esc(l.titulo)}</h3><p>${quando(l)}</p></a>`;
 
 const indicRec = () => [...INDICACOES].sort((a,b) => b.data.localeCompare(a.data));
 const indic = i => `<a class="poster" href="#${i.id}"><div class="fr${i.cartaz ? " img" : ""}"${img(i.cartaz)}>${i.cartaz ? "" : esc(i.titulo)}</div><span class="tag mini">${esc(i.tipo)}</span><h3>${esc(i.titulo)}</h3>${i.autor ? `<p>${esc(i.autor)}</p>` : ""}</a>`;
@@ -279,14 +288,14 @@ const POR_PAGINA = 8;
 const destaques = l => `<section class="hl" aria-label="Destaques">${l.slice(0, 3).map(d => `<a class="dc${d.imagem ? " img" : ""}" href="${href(d)}"${ext(d)}${img(d.imagem)}><div><span class="tag">${selo(d)}${d.link ? " ↗" : ""}</span><h2>${esc(d.titulo)}</h2><span class="meta">${esc(d.autor || "Redação")} • ${fmt(d.data)}</span></div></a>`).join("")}</section>`;
 function inicio(pg){
   const l = recentes();
-  const prox = estreias().filter(x => x.estreia >= hoje());
+  const prox = estreias().filter(x => sit(x) === "p");
   if(!l.length) return '<p class="empty">Nenhuma matéria disponível no momento.</p>';
   const total = Math.max(1, Math.ceil(l.length / POR_PAGINA));
   pg = Math.min(Math.max(1, parseInt(pg) || 1), total);
   const fatia = l.slice((pg - 1) * POR_PAGINA, pg * POR_PAGINA);
   const pager = total > 1 ? `<div class="pager"><span>Página ${pg} de ${total}</span>${Array.from({length: total}, (_, k) => `<a href="#${k ? "pagina-" + (k + 1) : "inicio"}" class="${k + 1 === pg ? "on" : ""}">${k + 1}</a>`).join("")}${pg < total ? `<a href="#pagina-${pg + 1}" aria-label="Próxima página">›</a>` : ""}</div>` : "";
   const topo = pg === 1 ? `${destaques(l)}
-  ${LANCAMENTOS.length ? `<h2 class="h">Lançamentos</h2><div class="scroll">${[...prox, ...estreias().filter(x => x.estreia < hoje()).reverse()].map(poster).join("")}</div>` : ""}
+  ${LANCAMENTOS.length ? `<h2 class="h">Lançamentos</h2><div class="scroll">${[...prox, ...estreias().filter(x => sit(x) === "j").reverse(), ...estreias().filter(x => sit(x) === "x")].map(poster).join("")}</div>` : ""}
   ${INDICACOES.length ? `<h2 class="h">Cultura Nossa indica</h2><div class="scroll">${indicRec().slice(0, 8).map(indic).join("")}</div>` : ""}` : "";
   return `${topo}
   <h2 class="h">Últimas matérias</h2><div class="lista">${fatia.map(linha).join("")}</div>${pager}`;
@@ -296,10 +305,10 @@ function secao(id){
   return `<h2 class="h">${NOMES[id]}</h2>` + (l.length ? l.map(linha).join("") : '<p class="empty">Ainda não há matérias nesta seção.</p>');
 }
 function lancamentos(){
-  const p = estreias().filter(x => x.estreia >= hoje()), j = estreias().filter(x => x.estreia < hoje()).reverse();
-  return (p.length ? `<h2 class="h">Próximos lançamentos</h2><div class="grid">${p.map(poster).join("")}</div>` : "")
-    + (j.length ? `<h2 class="h">Em cartaz</h2><div class="grid">${j.map(poster).join("")}</div>` : "")
-    + (!p.length && !j.length ? '<h2 class="h">Lançamentos</h2><p class="empty">Nenhum filme por enquanto.</p>' : "");
+  const g = k => estreias().filter(x => sit(x) === k), p = g("p"), j = g("j").reverse(), x = g("x");
+  const bloco = (t, l) => l.length ? `<h2 class="h">${t}</h2><div class="grid">${l.map(poster).join("")}</div>` : "";
+  return bloco("Em breve", p) + bloco("Já disponíveis", j) + bloco("Ainda não disponíveis", x)
+    + (!p.length && !j.length && !x.length ? '<h2 class="h">Lançamentos</h2><p class="empty">Nenhum filme por enquanto.</p>' : "");
 }
 const bloco = p => typeof p === "string" ? `<p>${dest(p)}</p>` : `<figure class="fig${p.retrato ? " cartaz" : ""}"><img src="${p.foto}" alt="${esc(p.alt || "")}" loading="lazy">${(p.legenda || p.credito) ? `<figcaption>${esc(p.legenda || "")}${p.credito ? " Foto: " + esc(p.credito) : ""}</figcaption>` : ""}</figure>`;
 function materia(m){
@@ -309,7 +318,7 @@ function materia(m){
 }
 function filme(l){
   const ficha = (l.ficha || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
-  return `<article class="art"><a class="back" href="#lancamentos">Voltar para Lançamentos</a><br><span class="tag">${l.estreia >= hoje() ? "Estreia" : "Estreou em"}: ${fmt(l.estreia)}</span>
+  return `<article class="art"><a class="back" href="#lancamentos">Voltar para Lançamentos</a><br><span class="tag">${quando(l, true)}</span>
   <h1>${esc(l.titulo)}</h1>${l.genero ? `<p class="meta">${esc(l.genero)}</p>` : ""}
   ${l.cartaz ? bloco({foto: l.cartaz, alt: "Cartaz do filme " + l.titulo, legenda: "Cartaz de divulgação.", retrato: true}) : ""}
   <p class="lead">${esc(l.sinopse)}</p>${ficha ? `<dl class="ficha">${ficha}</dl>` : ""}${(l.corpo || []).map(bloco).join("")}${l.materia ? `<p><a class="btn" href="#${esc(l.materia)}">Ler a matéria</a></p>` : ""}${compartilhar(l.titulo)}</article>`;

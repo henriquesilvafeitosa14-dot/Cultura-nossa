@@ -123,15 +123,37 @@ content:
         required: true
 
       - name: estreia
-        label: Data de estreia
+        label: Data de estreia (deixe em branco se ainda não tiver)
         type: date
-        required: true
         options:
           format: yyyy-MM-dd
 
       - name: genero
         label: Gênero (ex. Drama, Animação)
         type: string
+
+      - name: formato
+        label: Onde estreia
+        type: select
+        required: true
+        default: cinema
+        options:
+          values:
+            - { value: cinema, label: Nos cinemas }
+            - { value: streaming, label: Streaming }
+            - { value: outro, label: Outro (TV, YouTube, festival...) }
+            - { value: indisponivel, label: Ainda sem data / não disponível }
+
+      - name: plataforma
+        label: Plataforma (só para streaming ou outro, ex. Universal+, Netflix, Globoplay)
+        type: string
+
+      - name: texto
+        label: Texto próprio no lugar da data (opcional)
+        type: string
+        description: >-
+          Se preencher, aparece exatamente isso embaixo do cartaz. Ex.:
+          Disponível no YouTube
 
       - name: cartaz
         label: Cartaz (imagem em pé)
