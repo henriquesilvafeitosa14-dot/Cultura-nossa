@@ -54,7 +54,8 @@ function lerCabecalho(txt) {
     if ((abre === '"' || abre === "'") && !fechado(resto.trim())) {
       while (i + 1 < L.length && !fechado(resto.trim())) resto += " " + L[++i].trim();
     } else {
-      while (i + 1 < L.length && /^\s+\S/.test(L[i + 1]) && !/^\s*-\s/.test(L[i + 1])) resto += " " + L[++i].trim();
+      const sep = chave === "ficha" ? "\n" : " ";
+      while (i + 1 < L.length && /^\s+\S/.test(L[i + 1]) && !/^\s*-\s/.test(L[i + 1])) resto += sep + L[++i].trim();
     }
     dados[chave] = valor(resto);
   }
@@ -131,10 +132,22 @@ function acharMateria(valor, materias, arquivo) {
 
 /* ---------- lancamentos do cinema ---------- */
 function lerFicha(txt) {
-  return String(txt || "").split("\n").map(l => l.trim().replace(/^[-*]\s+/, "")).filter(Boolean).map(l => {
-    const i = l.indexOf(":");
-    return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : null;
-  }).filter(x => x && x[1]);
+  const rotulos = "(Direção|Direcao|Roteiro|Empresa Produtora|Produção|Producao|Produção Executiva|Producao Executiva|Empresa Coprodutora|Fotografia|Montagem|Edição de Som e Mixagem|Edicao de Som e Mixagem|Desenho de Som|Música|Musica|Elenco|Contato|Distribuição|Distribuicao|Ano|Duração|Duracao|País|Pais)";
+  const normalizado = String(txt || "")
+    .replace(/\r/g, "")
+    .replace(new RegExp(`\\s+(${rotulos})\\s*:`, "gi"), "\n$1:");
+  return normalizado
+    .split("\n")
+    .map(l => l.trim().replace(/^[-*]\s+/, ""))
+    .filter(Boolean)
+    .map(l => {
+      const idx = l.indexOf(":");
+      if (idx <= 0) return null;
+      const chave = l.slice(0, idx).trim();
+      const val = l.slice(idx + 1).trim();
+      return val ? [chave, val] : null;
+    })
+    .filter(Boolean);
 }
 function montarLancamentos(materias) {
   const usados = new Set(materias.map(m => m.id));
