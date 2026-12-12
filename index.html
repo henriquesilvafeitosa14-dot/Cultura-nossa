@@ -6,6 +6,9 @@
 <title>Cultura Nossa</title>
 <meta name="description" content="Cultura brasileira e latino-americana: notícias, curiosidades, opinião, lançamentos do cinema nacional e indicações.">
 <meta property="og:title" content="Cultura Nossa">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cultura Nossa">
+<meta name="twitter:card" content="summary">
 <meta property="og:description" content="Cultura brasileira e latino-americana: notícias, curiosidades, opinião, lançamentos do cinema nacional e indicações.">
 <meta name="theme-color" content="#0b0e13">
 <link rel="icon" href="/images/site/logo-cultura-nossa.png" type="image/png">
@@ -174,6 +177,13 @@ footer{margin-top:24px;border-top:3px solid transparent;border-image:linear-grad
   .dc:first-child{grid-column:1;grid-row:1/3;min-height:500px}
   .dc:first-child h2{font-size:clamp(28px,3vw,40px)}
 }
+/* ===== CORREÇÕES DA REVISÃO ===== */
+.scroll{scroll-padding-left:18px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.grid .poster{width:auto}
+.poster h3,.poster p{text-wrap:balance}
+.dc{background-position:center 25%}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -212,7 +222,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const dest = t => esc(t).replace(/\*\*(.+?)\*\*/g,'<span class="y">$1</span>').replace(/==(.+?)==/g,'<span class="r">$1</span>');
 const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", {day:"numeric", month:"long", year:"numeric"});
 const sem = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const hoje = () => new Date().toISOString().slice(0,10);
+const hoje = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0,10);
 const recentes = () => [...MATERIAS].sort((a,b) => b.data.localeCompare(a.data));
 const estreias = () => [...LANCAMENTOS].sort((a,b) => a.estreia.localeCompare(b.estreia));
 const img = u => u ? ` style="--img:url('${esc(encodeURI(u))}')"` : "";
@@ -285,7 +295,7 @@ function iniciarCarrossel(){
   }, 6000);
 }
 const POR_PAGINA = 8;
-const destaques = l => `<section class="hl" aria-label="Destaques">${l.slice(0, 3).map(d => `<a class="dc${d.imagem ? " img" : ""}" href="${href(d)}"${ext(d)}${img(d.imagem)}><div><span class="tag">${selo(d)}${d.link ? " ↗" : ""}</span><h2>${esc(d.titulo)}</h2><span class="meta">${esc(d.autor || "Redação")} • ${fmt(d.data)}</span></div></a>`).join("")}</section>`;
+const destaques = l => `<section class="hl" aria-label="Destaques">${l.slice(0, 3).map((d, i) => `<a class="dc${d.imagem ? " img" : ""}" href="${href(d)}"${ext(d)}${img(d.imagem)}><div><span class="tag">${selo(d)}${d.link ? " ↗" : ""}</span><h2>${esc(d.titulo)}</h2><span class="meta">${esc(d.autor || "Redação")} • ${i ? curto(d.data) : fmt(d.data)}</span></div></a>`).join("")}</section>`;
 function inicio(pg){
   const l = recentes();
   const prox = estreias().filter(x => sit(x) === "p");
@@ -300,9 +310,13 @@ function inicio(pg){
   return `${topo}
   <h2 class="h">Últimas matérias</h2><div class="lista">${fatia.map(linha).join("")}</div>${pager}`;
 }
-function secao(id){
+function secao(id, pg){
   const l = recentes().filter(m => m.secao === id);
-  return `<h2 class="h">${NOMES[id]}</h2>` + (l.length ? l.map(linha).join("") : '<p class="empty">Ainda não há matérias nesta seção.</p>');
+  const total = Math.max(1, Math.ceil(l.length / POR_PAGINA));
+  pg = Math.min(Math.max(1, parseInt(pg) || 1), total);
+  const u = k => "#" + id + (k > 1 ? "-pagina-" + k : "");
+  const pager = total > 1 ? `<div class="pager"><span>Página ${pg} de ${total}</span>${Array.from({length: total}, (_, k) => `<a href="${u(k + 1)}" class="${k + 1 === pg ? "on" : ""}">${k + 1}</a>`).join("")}${pg < total ? `<a href="${u(pg + 1)}" aria-label="Próxima página">›</a>` : ""}</div>` : "";
+  return `<h2 class="h">${NOMES[id]}</h2>` + (l.length ? l.slice((pg - 1) * POR_PAGINA, pg * POR_PAGINA).map(linha).join("") + pager : '<p class="empty">Ainda não há matérias nesta seção.</p>');
 }
 function lancamentos(){
   const g = k => estreias().filter(x => sit(x) === k), p = g("p"), j = g("j").reverse(), x = g("x");
@@ -400,7 +414,8 @@ async function carregar(){
 }
 
 function rota(){
-  const h = decodeURIComponent(location.hash.slice(1)) || "inicio";
+  let h = "inicio"; try { h = decodeURIComponent(location.hash.slice(1)) || "inicio"; } catch(e){}
+  let mp;
   const m = MATERIAS.find(x => x.id === h), f = LANCAMENTOS.find(x => x.id === h), n = INDICACOES.find(x => x.id === h);
   let html, ativo = h, titulo = "Cultura Nossa";
   if(h === "busca"){ ativo = ""; busca(); }
@@ -408,6 +423,7 @@ function rota(){
     if(m){ html = materia(m); ativo = m.secao; titulo = m.titulo + " · Cultura Nossa"; }
     else if(f){ html = filme(f); ativo = "lancamentos"; titulo = f.titulo + " · Cultura Nossa"; }
     else if(n){ html = indicacao(n); ativo = "indicacoes"; titulo = n.titulo + " · Cultura Nossa"; }
+    else if((mp = h.match(/^([a-z]+)-pagina-(\d+)$/)) && NOMES[mp[1]]){ html = secao(mp[1], mp[2]); ativo = mp[1]; }
     else if(NOMES[h]) html = secao(h);
     else if(h === "lancamentos") html = lancamentos();
     else if(h === "indicacoes") html = indicacoes();
