@@ -20,7 +20,7 @@ const CATEGORIAS = ["noticias", "cultura", "curiosidades", "opiniao"];
 function desfazerAspas(v) {
   v = v.trim();
   if (v.startsWith('"') && v.endsWith('"') && v.length >= 2) {
-    try { return JSON.parse(v); } catch (e) { return v.slice(1, -1).replace(/\\"/g, '"'); }
+    try { return JSON.parse(v); } catch (e) { return v.slice(1, -1).replace(/\"/g, '"'); }
   }
   if (v.startsWith("'") && v.endsWith("'") && v.length >= 2) return v.slice(1, -1).replace(/''/g, "'");
   return v;
@@ -147,6 +147,7 @@ function montarLancamentos(materias) {
       id,
       titulo: String(d.titulo),
       estreia: /^\d{4}-\d{2}-\d{2}/.test(String(d.estreia || "")) ? String(d.estreia).slice(0, 10) : "",
+      sem_data: d.sem_data === true,
       texto: String(d.texto || ""),
       genero: String(d.genero || ""),
       formato: ["cinema", "streaming", "outro", "indisponivel"].includes(d.formato) ? d.formato : "cinema",
