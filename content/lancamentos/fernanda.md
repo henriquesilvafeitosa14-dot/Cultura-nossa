@@ -4,7 +4,7 @@ estreia: 2026-12-12
 genero: "Documentário "
 formato: streaming
 plataforma: Universal+
-cartaz: /images/uploads/1000678723-1.jpg
+cartaz: /images/uploads/1000678743.jpg
 sinopse: >-
   Retrato de uma das maiores atrizes brasileiras a partir daquilo que lhe é
   indissociável: seu ofício. O documentário acompanha Fernanda Montenegro em
