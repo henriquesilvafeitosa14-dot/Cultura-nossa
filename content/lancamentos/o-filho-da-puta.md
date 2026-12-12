@@ -4,6 +4,7 @@ estreia: 2026-12-12
 sem_data: true
 genero: "Animação "
 formato: cinema
+cartaz: /images/uploads/1000678278-1.webp
 sinopse: >-
   Nas entranhas de Minas Gerais funciona a Casa Rosa, famoso prostíbulo
   gerenciado pela mãe de Ismael, conhecido por todos como O Filho da Puta. No
