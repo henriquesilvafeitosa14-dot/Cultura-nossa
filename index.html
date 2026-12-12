@@ -49,8 +49,8 @@ h1,h2,h3{font-weight:900;line-height:1.12;margin:0}
 .h::after{content:"";flex:1;height:6px;min-width:30px;background:repeating-linear-gradient(115deg,var(--red) 0 3px,transparent 3px 7px),linear-gradient(90deg,var(--red) 0 60%,transparent 60%);border-radius:2px}
 .scroll{display:flex;gap:18px;overflow-x:auto;padding-bottom:14px;margin:0 -18px;padding-left:18px;padding-right:18px;scroll-snap-type:x proximity}
 .poster{flex:none;width:150px;scroll-snap-align:start;text-align:center}
-.poster .fr{aspect-ratio:2/3;border:6px solid var(--yellow);display:flex;align-items:flex-end;justify-content:center;padding:10px;font-weight:900;font-size:15px;text-transform:uppercase;line-height:1.1;text-shadow:0 2px 6px #000;background-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.8)),var(--img,var(--tile));background-size:cover,64px 32px;background-color:var(--blue)}
-.poster .fr.img{background-size:cover,cover}
+.poster .fr{aspect-ratio:2/3;border:6px solid var(--yellow);display:flex;align-items:flex-end;justify-content:center;padding:10px;font-weight:900;font-size:15px;text-transform:uppercase;line-height:1.1;text-shadow:0 2px 6px #000;background-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.8)),var(--img,var(--tile));background-size:cover,64px 32px;background-position:center 20%,center;background-repeat:no-repeat,repeat;background-color:var(--blue)}
+.poster .fr.img{background-size:cover,cover;background-position:center 20%,center;background-repeat:no-repeat,no-repeat}
 .poster h3{font-size:15px;margin:10px 0 2px}
 .poster p{margin:0;font-size:13px;color:var(--soft);line-height:1.4}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,150px);gap:22px 18px}
@@ -99,7 +99,7 @@ body.menu #drawer{transform:none;visibility:visible}
 .seta.ant{left:0}.seta.prox{right:0}
 @media (hover:hover) and (min-width:700px){.seta{display:block}}
 .fig.cartaz img{max-width:280px;border:6px solid var(--yellow)}
-.poster .fr.img{background-image:var(--img);background-size:cover}
+.poster .fr.img{background-image:var(--img);background-size:cover;background-position:center 20%;background-repeat:no-repeat}
 .ficha{margin:24px 0;display:grid;gap:14px}
 .ficha dt{font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.06em;color:var(--yellow)}
 .ficha dd{margin:2px 0 0}
@@ -154,7 +154,7 @@ h2.h::after{content:"";position:absolute;left:0;bottom:-2px;width:72px;height:4p
 .dc h2{font-size:clamp(13px,3.6vw,17px);line-height:1.18;text-transform:uppercase;margin:7px 0;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .dc:first-child h2{font-size:clamp(20px,5.3vw,34px);max-width:24ch;-webkit-line-clamp:6}
 .dc .tag{font-size:10.5px;padding:3px 9px;border-radius:6px}.dc .meta{font-size:12px}
-.poster .fr{border:0;border-radius:14px;overflow:hidden;box-shadow:0 12px 24px rgba(0,0,0,.5);transition:transform .2s}
+.poster .fr{border:0;border-radius:14px;overflow:hidden;box-shadow:0 12px 24px rgba(0,0,0,.5);transition:transform .2s;background-position:center 20%,center;background-repeat:no-repeat,no-repeat}
 .poster:hover .fr{transform:translateY(-4px)}
 .poster .tipo{border-radius:0 0 10px 0}
 .poster h3{font-size:14px}.poster p{color:var(--yellow);font-weight:700;font-size:12px}
