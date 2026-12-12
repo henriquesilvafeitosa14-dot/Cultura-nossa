@@ -20,13 +20,15 @@ sinopse: >-
 ficha: >-
   Título original: O Sertão das Nossas Memórias
 
-  País e ano: Brasil, 2026
+  País: Brasil
 
-  Gênero:Documentário (road movie)
+  Ano: 2026
+
+  Gênero: Documentário (road movie)
 
   Duração: 99 a 100 minutos (1h39min / 1h40min)
 
-  Classificação indicativa: 12 anos
+  Classificação indicativa: 12 anos.
 
   Direção e roteiro: Lucia Murat
 
@@ -41,7 +43,7 @@ ficha: >-
 
   Som direto: Heron Alencar
 
-  Edição de som e mixagemv Simone Petrillo e Emmanuelle Croset 
+  Edição de som e mixagem: Simone Petrillo e Emmanuelle Croset 
 
   Empresa produtora: Taiga Filmes
 
