@@ -224,7 +224,7 @@ const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", {day:"num
 const sem = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const hoje = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0,10);
 const recentes = () => [...MATERIAS].sort((a,b) => b.data.localeCompare(a.data));
-const estreias = () => [...LANCAMENTOS].sort((a,b) => a.estreia.localeCompare(b.estreia));
+const estreias = () => [...LANCAMENTOS].sort((a,b) => String(a.estreia || "").localeCompare(String(b.estreia || "")));
 const img = u => u ? ` style="--img:url('${esc(encodeURI(u))}')"` : "";
 const selo = m => esc(m.selo || NOMES[m.secao]);
 
@@ -235,6 +235,7 @@ const linha = m => `<a class="row" href="${href(m)}"${ext(m)}><div class="th ph 
 const curto = d => { const x = new Date(d + "T12:00:00"), o = {day:"numeric", month:"short"}; if(x.getFullYear() !== new Date().getFullYear()) o.year = "numeric"; return x.toLocaleDateString("pt-BR", o).replace(/\./g, "").replace(/ de /g, " "); };
 const quando = (l, longo) => {
   if (l.texto) return esc(l.texto);
+  if (l.sem_data) return "Sem data prevista";
   const f = l.formato || "cinema";
   if (f === "indisponivel") return "Ainda não disponível";
   const fut = !l.estreia || l.estreia >= hoje(), d = l.estreia ? (longo ? fmt(l.estreia) : curto(l.estreia)) : "";
@@ -242,7 +243,7 @@ const quando = (l, longo) => {
   if (f === "cinema") return !d ? "Em breve nos cinemas" : (fut ? "Estreia nos cinemas em " : "Nos cinemas desde ") + d;
   return pl + (!d ? "em breve" : (fut ? "estreia em " : "disponível desde ") + d);
 };
-const sit = l => l.formato === "indisponivel" ? "x" : (!l.estreia || l.estreia >= hoje() ? "p" : "j");
+const sit = l => (l.sem_data || l.formato === "indisponivel") ? "x" : (!l.estreia || l.estreia >= hoje() ? "p" : "j");
 const poster = l => `<a class="poster" href="#${l.id}"><div class="fr${l.cartaz ? " img" : ""}"${img(l.cartaz)}>${l.cartaz ? "" : esc(l.titulo)}</div><h3>${esc(l.titulo)}</h3><p>${quando(l)}</p></a>`;
 
 const indicRec = () => [...INDICACOES].sort((a,b) => b.data.localeCompare(a.data));
