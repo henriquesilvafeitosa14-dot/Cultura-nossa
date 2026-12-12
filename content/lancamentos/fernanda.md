@@ -17,41 +17,29 @@ sinopse: >-
 ficha: >-
   Direção: Pedro Waddington
 
-
   Roteiro: Pedro Waddington, Carolina Albuquerque, Sergio Mekler, Renata
   Catharino
 
-
   Empresa Produtora:Conspiração
 
-
   Produção: Andrucha Waddington, Renata Brandão, Luísa Barbosa
-
 
   Produção Executiva: Andrucha Waddington, Renata Brandão, Luísa Barbosa,
   Marcello Coltro
 
-
   Empresa Coprodutora: Nbcuniversal
-
 
   Fotografia: Pedro Waddington, João Faissal
 
-
   Montagem: Sérgio Mekler, Renata Catharino
-
 
   Edição de Som e Mixagem: Alessandro Laroca, Eduardo Virmond Lima
 
-
   Desenho de Som: Alessandro Laroca, Eduardo Virmond Lima
-
 
   Música: Domenico Lancellotti, Bruno Di Lullo, Eduardo Manso
 
-
   Elenco: Fernanda Montenegro
-
 
   Contato: Conspiração
 rascunho: false
