@@ -42,5 +42,6 @@ ficha: >-
   Elenco: Fernanda Montenegro
 
   Contato: Conspiração
+materia: https://culturanossa.portalcn.workers.dev/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcAWKp6lleHRuA2FlbQIxMQBwZG9mAnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp66pBmiETjUeTQ0xTVt3pM9-LromHdTyxS_fd5sAf9xD4mKkOLYi6bk-7n_U_aem_dyvIeIWXj9j9Qgp6omNxVA#documentario-fernanda-chega-ao-universal-neste-sabado-e-revisita-oito-decadas-de-carreira-de-fernanda-montenegro
 rascunho: false
 ---
