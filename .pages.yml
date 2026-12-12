@@ -128,6 +128,11 @@ content:
         options:
           format: yyyy-MM-dd
 
+      - name: sem_data
+        label: Sem data prevista / ainda não está em cartaz
+        type: boolean
+        default: false
+
       - name: genero
         label: Gênero (ex. Drama, Animação)
         type: string
