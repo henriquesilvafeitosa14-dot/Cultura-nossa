@@ -2,9 +2,11 @@
 titulo: >-
   O filho da puta: Animação brasileira ganha reconhecimento em festivais
   internacionais
-resumo: Animação chama atenção por estética próprio nos festivais ao redor do mundo.
+resumo: >-
+  Animação brasileira chama atenção por estética própria nos festivais ao redor
+  do mundo.
 categoria: cultura
-data: 2026-12-13
+data: 2026-12-12
 capa: /images/uploads/1000678278.webp
 capa_legenda: Imagem do filme "O filho da Puta"
 capa_retrato: false
@@ -23,4 +25,4 @@ No Brasil, o filme também recebeu premiações no **Festival de Brasília do Ci
 
 Com uma história irreverente e referências culturais brasileiras, O Filho da Puta destaca a força da produção nacional e a capacidade do cinema de animação brasileiro de conquistar espaço dentro e fora do país.
 
-**\*A animação ainda não tem data de lançamento definida, sendo prevista para 2027 com passagem por festivais ocorrendo agora em 2026**
+**\*A animação ainda não tem data de lançamento definida, sendo prevista para 2027 com passagens por festivais agora em 2026**
