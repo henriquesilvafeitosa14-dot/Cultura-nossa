@@ -11,7 +11,7 @@ capa: /images/uploads/1000678278.webp
 capa_legenda: Imagem do filme "O filho da Puta"
 capa_retrato: false
 selo: "Cinema "
-rascunho: true
+rascunho: false
 ---
 Uma história ambientada no interior de Minas Gerais dá vida a ***O filho da puta***, animação dirigida por **Otto Guerra**. A trama acompanha Ismael, filho de uma mulher que administra a Casa Rosa, um conhecido prostíbulo da região. Movido pelo desejo de encontrar o pai, que nunca conheceu, o jovem abandona sua cidade e embarca em uma jornada ao lado de seu cachorro, Bacalhau. No caminho, entretanto, os acontecimentos o colocam frente a frente com questões e situações das quais tenta escapar.
 
