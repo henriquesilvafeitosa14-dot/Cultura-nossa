@@ -98,5 +98,6 @@ ficha: |-
   Contato:
 
   Lança Filmes
+materia: https://culturanossa.portalcn.workers.dev/#o-filho-da-puta-animacao-brasileira-ganha-reconhecimento-em-festivais-internacionais
 rascunho: false
 ---
