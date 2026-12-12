@@ -1,6 +1,7 @@
 ---
 titulo: "Fernanda "
 estreia: 2026-12-12
+sem_data: false
 genero: "Documentário "
 formato: streaming
 plataforma: Universal+
@@ -13,85 +14,33 @@ sinopse: >-
   diretor Andrucha Waddington, genro de Fernanda, o filme se apropria da relação
   familiar como parte do enredo, captando momentos íntimos da atriz nos
   bastidores e revelando registros inéditos de trabalhos feitos em família.
-ficha: |-
-  Direção:
+ficha: >-
+  Direção: Pedro Waddington
 
-  Pedro Waddington
+  Roteiro: Pedro Waddington, Carolina Albuquerque, Sergio Mekler, Renata
+  Catharino
 
-  Roteiro:
+  Empresa Produtora:Conspiração
 
-  Pedro Waddington
+  Produção: Andrucha Waddington, Renata Brandão, Luísa Barbosa
 
-  Carolina Albuquerque
-
-  Sergio Mekler
-
-  Renata Catharino
-
-  Empresa Produtora:
-
-  Conspiração
-
-  Produção:
-
-  Andrucha Waddington
-
-  Renata Brandão
-
-  Luísa Barbosa
-
-  Produção Executiva
-
-  Andrucha Waddington
-
-  Renata Brandão
-
-  Luísa Barbosa
-
+  Produção Executiva: Andrucha Waddington, Renata Brandão, Luísa Barbosa,
   Marcello Coltro
 
-  Empresa Coprodutora:
+  Empresa Coprodutora: Nbcuniversal
 
-  Nbcuniversal
+  Fotografia: Pedro Waddington, João Faissal
 
-  Fotografia:
+  Montagem: Sérgio Mekler, Renata Catharino
 
-  Pedro Waddington
+  Edição de Som e Mixagem: Alessandro Laroca, Eduardo Virmond Lima
 
-  João Faissal
+  Desenho de Som: Alessandro Laroca, Eduardo Virmond Lima
 
-  Montagem
+  Música: Domenico Lancellotti, Bruno Di Lullo, Eduardo Manso
 
-  Sérgio Mekler
+  Elenco: Fernanda Montenegro
 
-  Renata Catharino
-
-  Edição de Som e Mixagem
-
-  Alessandro Laroca
-
-  Eduardo Virmond Lima
-
-  Desenho de Som
-
-  Alessandro Laroca
-
-  Eduardo Virmond Lima
-
-  Música
-
-  Domenico Lancellotti
-
-  Bruno Di Lullo
-
-  Eduardo Manso
-
-  Elenco:
-
-  Fernanda Montenegro
-
-  Contato:
-
-  Conspiração
+  Contato: Conspiração
 rascunho: false
 ---
