@@ -9,7 +9,7 @@ categoria: opiniao
 data: 2026-12-12
 capa_retrato: false
 selo: "Opinião "
-rascunho: true
+rascunho: false
 ---
 No dia 9 de dezembro de 2026, o Senado Federal aprovou o Projeto de Lei nº 2.331/2022, conhecido como PL do Streaming, que regulamenta os serviços de vídeo sob demanda no Brasil. Entre as medidas previstas estão a cota mínima de 10% de produções brasileiras nos catálogos das plataformas e a cobrança da Condecine, contribuição que poderá chegar a 3% do faturamento das empresas no país, com recursos destinados ao Fundo Setorial do Audiovisual.
 
