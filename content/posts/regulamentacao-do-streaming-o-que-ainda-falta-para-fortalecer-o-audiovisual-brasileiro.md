@@ -6,7 +6,7 @@ resumo: >-
   A regulamentação do streaming avança, mas quem produz a cultura brasileira
   continua distante do controle e dos lucros dessa indústria.
 categoria: opiniao
-data: 2026-12-12
+data: 2026-12-13
 capa: /images/uploads/1000678257-1.jpg
 capa_retrato: false
 selo: "Opinião "
