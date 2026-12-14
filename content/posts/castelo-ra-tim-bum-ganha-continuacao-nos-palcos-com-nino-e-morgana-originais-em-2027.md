@@ -11,6 +11,7 @@ resumo: >-
   desdobramento inédito no teatro musical.
 categoria: noticias
 data: 2026-12-14
+capa: /images/uploads/1000679221.jpg
 capa_retrato: false
 rascunho: false
 ---
