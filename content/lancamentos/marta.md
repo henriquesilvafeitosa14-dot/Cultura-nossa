@@ -6,5 +6,5 @@ genero: "Cinebiografia "
 formato: cinema
 cartaz: /images/uploads/1000679118.jpg
 sinopse: .
-rascunho: false
+rascunho: true
 ---
