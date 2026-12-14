@@ -3,8 +3,6 @@ titulo: >-
   Castelo Rá-Tim-Bum ganha continuação nos palcos com Nino e Morgana originais
   em 2027
 resumo: >-
-  Castelo Rá-Tim-Bum ganha continuação nos palcos com Nino e Morgana originais
-  em 2027
 
   Quase três décadas após o fim da série exibida pela TV Cultura entre 1994 e
   1997, o universo criado por Cao Hamburger e Flávio de Souza ganha um
