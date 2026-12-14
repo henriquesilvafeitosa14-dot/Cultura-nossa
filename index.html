@@ -132,7 +132,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--soft);fo
   .slide h2{font-size:clamp(17px,1.7vw,24px);max-width:none;margin-bottom:8px}
   .slide .tag{font-size:11px;padding:3px 9px;margin-bottom:8px}
   .poster{width:clamp(150px,15vw,200px)}
-  .scroll{flex-wrap:wrap;overflow-x:visible}
 }
 
 /* ===== NOVO VISUAL ===== */
@@ -177,6 +176,15 @@ footer{margin-top:24px;border-top:3px solid transparent;border-image:linear-grad
   .dc:first-child{grid-column:1;grid-row:1/3;min-height:500px}
   .dc:first-child h2{font-size:clamp(28px,3vw,40px)}
 }
+/* ===== CARROSSEL HORIZONTAL (arrastar / setas) ===== */
+.car{position:relative}
+.scroll{cursor:grab;scrollbar-width:thin;scrollbar-color:var(--yellow) transparent;-webkit-overflow-scrolling:touch}
+.scroll.arrastando{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.scroll a,.scroll img{-webkit-user-drag:none}
+.seta{display:none;position:absolute;top:34%;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:var(--yellow);color:#111;font-size:28px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.5);transition:transform .15s,opacity .15s}
+.seta:hover{transform:scale(1.08)}
+.seta.e{left:-14px}.seta.d{right:-14px}
+@media (hover:hover) and (min-width:900px){.seta{display:block}}
 /* ===== CORREÇÕES DA REVISÃO ===== */
 .scroll{scroll-padding-left:18px}
 .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -250,7 +258,7 @@ const indicRec = () => [...INDICACOES].sort((a,b) => b.data.localeCompare(a.data
 const indic = i => `<a class="poster" href="#${i.id}"><div class="fr${i.cartaz ? " img" : ""}"${img(i.cartaz)}>${i.cartaz ? "" : esc(i.titulo)}</div><span class="tag mini">${esc(i.tipo)}</span><h3>${esc(i.titulo)}</h3>${i.autor ? `<p>${esc(i.autor)}</p>` : ""}</a>`;
 function indicacoes(){
   const tipos = [...new Set(INDICACOES.map(i => i.tipo))];
-  return `<h2 class="h">Cultura Nossa indica</h2>` + (INDICACOES.length ? `<div class="chips"><button class="chip on" type="button" data-tipo="">Todas</button>${tipos.map(t => `<button class="chip" type="button" data-tipo="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="grid" id="lista">${indicRec().map(indic).join("")}</div>` : '<p class="empty">Em breve.</p>');
+  return `<h2 class="h">Cultura Nossa indica</h2>` + (INDICACOES.length ? `<div class="chips"><button class="chip on" type="button" data-tipo="">Todas</button>${tipos.map(t => `<button class="chip" type="button" data-tipo="${esc(t)}">${esc(t)}</button>`).join("")}</div>${faixa(indicRec().map(indic).join(""), "lista")}` : '<p class="empty">Em breve.</p>');
 }
 function indicacao(i){
   return `<article class="art"><a class="back" href="#indicacoes">Voltar para Indicações</a><br><span class="tag">${esc(i.tipo)}</span><h1>${esc(i.titulo)}</h1>${i.autor ? `<p class="meta">${esc(i.autor)}</p>` : ""}<p class="lead">${esc(i.resumo)}</p>${(i.corpo||[]).map(p => `<p>${dest(p)}</p>`).join("")}${i.onde ? `<p class="meta">Onde encontrar: ${esc(i.onde)}</p>` : ""}${i.materia ? `<p><a class="btn" href="#${esc(i.materia)}">Ler a matéria</a></p>` : ""}${i.link ? `<p><a class="btn" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">Ver mais ↗</a></p>` : ""}${compartilhar(i.titulo)}</article>`;
@@ -319,9 +327,10 @@ function secao(id, pg){
   const pager = total > 1 ? `<div class="pager"><span>Página ${pg} de ${total}</span>${Array.from({length: total}, (_, k) => `<a href="${u(k + 1)}" class="${k + 1 === pg ? "on" : ""}">${k + 1}</a>`).join("")}${pg < total ? `<a href="${u(pg + 1)}" aria-label="Próxima página">›</a>` : ""}</div>` : "";
   return `<h2 class="h">${NOMES[id]}</h2>` + (l.length ? l.slice((pg - 1) * POR_PAGINA, pg * POR_PAGINA).map(linha).join("") + pager : '<p class="empty">Ainda não há matérias nesta seção.</p>');
 }
+const faixa = (itens, id) => `<div class="car"><button class="seta e" type="button" data-dir="-1" aria-label="Anterior">‹</button><div class="scroll"${id ? ` id="${id}"` : ""}>${itens}</div><button class="seta d" type="button" data-dir="1" aria-label="Próximo">›</button></div>`;
 function lancamentos(){
   const g = k => estreias().filter(x => sit(x) === k), p = g("p"), j = g("j").reverse(), x = g("x");
-  const bloco = (t, l) => l.length ? `<h2 class="h">${t}</h2><div class="grid">${l.map(poster).join("")}</div>` : "";
+  const bloco = (t, l) => l.length ? `<h2 class="h">${t}</h2>${faixa(l.map(poster).join(""))}` : "";
   return bloco("Em breve", p) + bloco("Já disponíveis", j) + bloco("Ainda não disponíveis", x)
     + (!p.length && !j.length && !x.length ? '<h2 class="h">Lançamentos</h2><p class="empty">Nenhum filme por enquanto.</p>' : "");
 }
@@ -461,6 +470,32 @@ document.addEventListener("click", e => {
   const t = c.dataset.tipo;
   $("#lista").innerHTML = indicRec().filter(i => !t || i.tipo === t).map(indic).join("");
 });
+document.addEventListener("click", e => {
+  const b = e.target.closest(".seta");
+  if(!b) return;
+  const s = b.parentElement.querySelector(".scroll");
+  s.scrollBy({left: b.dataset.dir * s.clientWidth * 0.8, behavior: "smooth"});
+});
+(() => {
+  let s = null, x0 = 0, l0 = 0, moveu = false;
+  document.addEventListener("pointerdown", e => {
+    if(e.pointerType !== "mouse" || e.button !== 0) return;
+    s = e.target.closest(".scroll");
+    if(!s) return;
+    x0 = e.clientX; l0 = s.scrollLeft; moveu = false;
+  });
+  document.addEventListener("pointermove", e => {
+    if(!s) return;
+    const dx = e.clientX - x0;
+    if(!moveu && Math.abs(dx) > 5){ moveu = true; s.classList.add("arrastando"); }
+    if(moveu) s.scrollLeft = l0 - dx;
+  });
+  const fim = () => { if(s) s.classList.remove("arrastando"); s = null; };
+  document.addEventListener("pointerup", fim);
+  document.addEventListener("pointercancel", fim);
+  document.addEventListener("click", e => { if(moveu){ e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+  document.addEventListener("dragstart", e => { if(e.target.closest && e.target.closest(".scroll")) e.preventDefault(); });
+})();
 window.addEventListener("hashchange", rota);
 $("#ano").textContent = new Date().getFullYear();
 carregar();
