@@ -12,7 +12,7 @@ data: 2026-12-14
 capa: /images/uploads/1000679280.jpg
 capa_retrato: false
 selo: "Ancestralidade "
-rascunho: true
+rascunho: false
 ---
 Intitulado **"Replikka"**, o filme tem codireção de **Piratá Waurá**, do povo **Wauja**, e **Heloisa Passos**, também diretora de fotografia.
 
