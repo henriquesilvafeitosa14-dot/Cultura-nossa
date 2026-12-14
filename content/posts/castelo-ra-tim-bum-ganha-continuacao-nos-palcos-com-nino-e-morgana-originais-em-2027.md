@@ -12,7 +12,7 @@ resumo: >-
 categoria: noticias
 data: 2026-12-14
 capa_retrato: false
-rascunho: true
+rascunho: false
 ---
 Anunciado na **CCXP26**, em São Paulo, o espetáculo **"Castelo Rá-Tim-Bum: A Nova Era Stradivarius"** aposta no reencontro do público com **Cássio Scapin**, de volta como o aprendiz de feiticeiro Nino, e **Rosi Campos**, novamente no papel da tia-avó Morgana, ao lado de canções inéditas e novos personagens.
 
