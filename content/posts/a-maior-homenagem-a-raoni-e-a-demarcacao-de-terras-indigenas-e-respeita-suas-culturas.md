@@ -1,6 +1,6 @@
 ---
 titulo: >-
-  A maior homenagem a Raoni é a demarcação de terras indígenas e respeita suas
+  A maior homenagem a Raoni é a demarcação de terras indígenas e respeito a suas
   culturas!
 resumo: >-
   A morte de Raoni reacende o debate sobre a contradição entre as homenagens à
