@@ -11,7 +11,7 @@ data: 2026-12-15
 capa: /images/uploads/1000679883.jpg
 capa_retrato: false
 selo: "Opinião "
-rascunho: true
+rascunho: false
 ---
 No dia **14 de dezembro de 2026**, faleceu o cacique **Raoni Metuktire**, uma das maiores lideranças indígenas do Brasil e do mundo. Símbolo da luta pela demarcação das terras indígenas e pela defesa das florestas, Raoni dedicou sua vida a combater a destruição da natureza em nome da ganância e do lucro de setores não indígenas.
 
